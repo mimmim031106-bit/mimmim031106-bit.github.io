@@ -1,0 +1,570 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="mkim - Visual Communication Design Portfolio">
+  <title>mkim — Portfolio</title>
+
+  <style>
+    /* 기본 설정 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --black: #111111;
+      --white: #ffffff;
+      --gray: #888888;
+      --line: #e5e5e5;
+      --lime: #c5f45a;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, "Pretendard", sans-serif;
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* 전체 레이아웃 */
+    .container {
+      width: min(1100px, 88%);
+      margin: 0 auto;
+    }
+
+    /* 상단 네비게이션 */
+    header {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+      font-size: 12px;
+      color: var(--gray);
+    }
+
+    nav a:hover {
+      color: var(--black);
+    }
+
+    /* 메인 소개 영역 */
+    .hero {
+      min-height: 490px;
+      padding: 110px 0 100px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 2px;
+      font-weight: 600;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(72px, 14vw, 160px);
+      line-height: 0.9;
+      letter-spacing: -10px;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      color: var(--lime);
+      -webkit-text-stroke: 1px var(--black);
+    }
+
+    .intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 65px;
+      gap: 20px;
+    }
+
+    .intro p {
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .intro .department {
+      font-size: 12px;
+      color: var(--gray);
+      text-align: right;
+      line-height: 1.8;
+    }
+
+    /* 공통 섹션 */
+    section {
+      padding: 90px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 55px;
+    }
+
+    .section-heading h2 {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .section-number {
+      font-size: 11px;
+      color: var(--gray);
+    }
+
+    /* 경험 및 활동 */
+    .experience-list {
+      border-top: 1px solid var(--black);
+    }
+
+    .experience-item {
+      display: grid;
+      grid-template-columns: 150px 1fr 30px;
+      align-items: center;
+      padding: 27px 0;
+      border-bottom: 1px solid var(--line);
+      transition: padding 0.3s ease;
+    }
+
+    .experience-item:hover {
+      padding-left: 10px;
+    }
+
+    .experience-year {
+      font-size: 13px;
+      color: var(--gray);
+    }
+
+    .experience-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .experience-arrow {
+      font-size: 18px;
+      text-align: right;
+    }
+
+    /* 프로젝트 카드 */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 280px;
+      padding: 30px;
+      background: #f5f5f5;
+      border: 1px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .project-card:hover {
+      background: var(--lime);
+      border-color: var(--black);
+      transform: translateY(-5px);
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--gray);
+    }
+
+    .project-card:hover .project-top {
+      color: var(--black);
+    }
+
+    .project-info {
+      margin-top: auto;
+    }
+
+    .project-info h3 {
+      font-size: 27px;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+    }
+
+    .project-info p {
+      font-size: 12px;
+      color: var(--gray);
+    }
+
+    .project-card:hover .project-info p {
+      color: var(--black);
+    }
+
+    .project-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 30px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(0,0,0,0.15);
+      font-size: 11px;
+    }
+
+    .project-bottom span:last-child {
+      font-size: 20px;
+    }
+
+    /* 연락처 */
+    .contact {
+      padding: 100px 0 110px;
+    }
+
+    .contact h2 {
+      font-size: clamp(45px, 8vw, 90px);
+      line-height: 1;
+      letter-spacing: -5px;
+      margin-bottom: 45px;
+    }
+
+    .contact h2 span {
+      color: var(--lime);
+      -webkit-text-stroke: 1px var(--black);
+    }
+
+    .github-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      padding: 13px 20px;
+      border: 1px solid var(--black);
+      font-size: 13px;
+      transition: all 0.3s ease;
+    }
+
+    .github-link:hover {
+      background: var(--lime);
+    }
+
+    /* 하단 */
+    footer {
+      display: flex;
+      justify-content: space-between;
+      padding: 25px 0;
+      border-top: 1px solid var(--line);
+      font-size: 11px;
+      color: var(--gray);
+    }
+
+    .lime-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--lime);
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    /* 모바일 반응형 */
+    @media (max-width: 600px) {
+      .container {
+        width: 88%;
+      }
+
+      header {
+        height: 65px;
+      }
+
+      nav {
+        gap: 15px;
+        font-size: 10px;
+      }
+
+      .hero {
+        min-height: 420px;
+        padding: 100px 0 75px;
+      }
+
+      .hero h1 {
+        font-size: 21vw;
+        letter-spacing: -5px;
+      }
+
+      .intro {
+        margin-top: 50px;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .intro p {
+        font-size: 16px;
+      }
+
+      .intro .department {
+        text-align: left;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      .section-heading {
+        margin-bottom: 35px;
+      }
+
+      .experience-item {
+        grid-template-columns: 85px 1fr 20px;
+        gap: 10px;
+        padding: 22px 0;
+      }
+
+      .experience-year {
+        font-size: 11px;
+      }
+
+      .experience-title {
+        font-size: 14px;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .project-card {
+        min-height: 230px;
+        padding: 25px;
+      }
+
+      .project-info h3 {
+        font-size: 24px;
+      }
+
+      .contact {
+        padding: 75px 0;
+      }
+
+      .contact h2 {
+        letter-spacing: -3px;
+      }
+
+      footer {
+        font-size: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 상단 네비게이션 -->
+  <header class="container">
+    <a href="#" class="logo">mkim.</a>
+
+    <nav>
+      <a href="#about">ABOUT</a>
+      <a href="#projects">PROJECTS</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- 메인 소개 -->
+    <div class="container">
+      <section class="hero" id="about">
+        <div>
+          <p class="eyebrow">
+            VISUAL COMMUNICATION DESIGNER
+          </p>
+
+          <h1>mkim<span>.</span></h1>
+        </div>
+
+        <div class="intro">
+          <p>집에가고싶다</p>
+
+          <p class="department">
+            Changwon National University<br>
+            Visual Communication Design
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- 경험 및 활동 -->
+    <section>
+      <div class="container">
+        <div class="section-heading">
+          <h2>EXPERIENCE & ACTIVITIES</h2>
+          <span class="section-number">01 / HISTORY</span>
+        </div>
+
+        <div class="experience-list">
+
+          <div class="experience-item">
+            <span class="experience-year">2022 — 2027</span>
+            <span class="experience-title">
+              Changwon National University
+            </span>
+            <span class="experience-arrow">↗</span>
+          </div>
+
+          <div class="experience-item">
+            <span class="experience-year">2026</span>
+            <span class="experience-title">
+              Busan Design Hackathon
+            </span>
+            <span class="experience-arrow">↗</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 프로젝트 -->
+    <section id="projects">
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>SELECTED PROJECTS</h2>
+          <span class="section-number">02 / WORKS</span>
+        </div>
+
+        <div class="project-grid">
+
+          <!-- 프로젝트 1 -->
+          <a href="gpa.html" class="project-card">
+
+            <div class="project-top">
+              <span>PERSONAL PROJECT</span>
+              <span>01</span>
+            </div>
+
+            <div class="project-info">
+              <h3>D-day 타이머</h3>
+              <p>일정과 마감까지 남은 시간을 관리하는 도구</p>
+            </div>
+
+            <div class="project-bottom">
+              <span>WEB TOOL</span>
+              <span>↗</span>
+            </div>
+
+          </a>
+
+          <!-- 프로젝트 2 -->
+          <a href="#" target="_blank" rel="noopener noreferrer"
+             class="project-card">
+
+            <div class="project-top">
+              <span>TEAM PROJECT</span>
+              <span>02</span>
+            </div>
+
+            <div class="project-info">
+              <h3>팀플 공강 찾기</h3>
+              <p>팀원들의 공강 시간을 한눈에 확인하는 도구</p>
+            </div>
+
+            <div class="project-bottom">
+              <span>WEB SERVICE</span>
+              <span>↗</span>
+            </div>
+
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 연락처 -->
+    <section id="contact">
+      <div class="container contact">
+
+        <p class="eyebrow">GET IN TOUCH</p>
+
+        <h2>
+          LET'S<br>
+          CONNECT<span>.</span>
+        </h2>
+
+        <a
+          href="https://github.com/mimmim031106-bit"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="github-link"
+        >
+          GITHUB ↗
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 하단 푸터 -->
+  <footer class="container">
+    <span>© 2026 mkim.</span>
+    <span>
+      <i class="lime-dot"></i>
+      DESIGNED WITH CURIOSITY
+    </span>
+  </footer>
+
+  <script>
+    // 현재 연도를 자동으로 표시
+    const year = new Date().getFullYear();
+    document.querySelector("footer span").textContent =
+      `© ${year} mkim.`;
+
+    // 페이지 내 메뉴 클릭 시 부드럽게 이동
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener("click", function(event) {
+        const target = this.getAttribute("href");
+
+        if (target === "#") return;
+
+        const section = document.querySelector(target);
+
+        if (section) {
+          event.preventDefault();
+          section.scrollIntoView({
+            behavior: "smooth"
+          });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
