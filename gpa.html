@@ -1,0 +1,1176 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My D-day Planner</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f8f8f6;
+  --white: #ffffff;
+  --text: #30302e;
+  --sub: #999995;
+  --line: #ecece8;
+  --accent: #a9b9a4;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Pretendard",
+    "Apple SD Gothic Neo", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.container {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 45px 35px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: #a5b69f;
+}
+
+.today {
+  color: var(--sub);
+  font-size: 13px;
+}
+
+.main-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 25px;
+}
+
+.section-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* 달력 */
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.calendar-month {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.calendar-nav {
+  display: flex;
+  gap: 5px;
+}
+
+.calendar-nav button {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: #f5f5f2;
+  border-radius: 8px;
+}
+
+.calendar-modes {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 18px;
+}
+
+.calendar-modes button {
+  flex: 1;
+  padding: 7px 0;
+  border: none;
+  border-radius: 7px;
+  background: #f5f5f2;
+  color: #888;
+  font-size: 12px;
+}
+
+.calendar-modes button.active {
+  background: #e8eee5;
+  color: #62765e;
+  font-weight: 700;
+}
+
+.weekdays, .calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+}
+
+.weekdays div {
+  color: #aaa;
+  font-size: 11px;
+  padding: 8px 0;
+}
+
+.calendar-day {
+  min-height: 43px;
+  border: none;
+  background: transparent;
+  border-radius: 9px;
+  font-size: 12px;
+  color: var(--text);
+  position: relative;
+}
+
+.calendar-day.muted {
+  color: #ccc;
+}
+
+.calendar-day.today {
+  background: #f0f3ed;
+  font-weight: 700;
+}
+
+.calendar-day.selected {
+  background: #a9b9a4;
+  color: white;
+  font-weight: 700;
+}
+
+.calendar-day.has-event::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #a9b9a4;
+}
+
+.calendar-day.selected.has-event::after {
+  background: white;
+}
+
+.calendar-day:disabled {
+  cursor: default;
+}
+
+/* 일정 영역 */
+
+.schedule-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.schedule-header h2 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.add-button {
+  border: none;
+  background: #a9b9a4;
+  color: white;
+  padding: 11px 17px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.add-button:hover {
+  background: #91a58b;
+}
+
+.tabs {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+
+.tab {
+  border: none;
+  background: none;
+  color: #aaa;
+  padding: 10px 2px;
+  font-size: 13px;
+  border-bottom: 2px solid transparent;
+}
+
+.tab.active {
+  color: var(--text);
+  border-color: #a9b9a4;
+  font-weight: 700;
+}
+
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.schedule-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 17px;
+  background: white;
+  transition: opacity .2s;
+}
+
+.schedule-card.past {
+  opacity: .45;
+}
+
+.schedule-card.completed {
+  opacity: .65;
+}
+
+.color-mark {
+  width: 5px;
+  align-self: stretch;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+.schedule-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.schedule-name {
+  font-size: 14px;
+  font-weight: 650;
+  margin-bottom: 6px;
+  word-break: break-word;
+}
+
+.schedule-date {
+  color: #999;
+  font-size: 11px;
+}
+
+.countdown {
+  text-align: right;
+  min-width: 115px;
+}
+
+.countdown-main {
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -.5px;
+}
+
+.countdown-sub {
+  font-size: 10px;
+  color: #aaa;
+  margin-top: 5px;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.card-actions input {
+  width: 16px;
+  height: 16px;
+  accent-color: #91a58b;
+  cursor: pointer;
+}
+
+.delete-button {
+  border: none;
+  background: transparent;
+  color: #bbb;
+  font-size: 17px;
+  padding: 3px;
+}
+
+.delete-button:hover {
+  color: #d47c7c;
+}
+
+.empty {
+  text-align: center;
+  padding: 65px 10px;
+  color: #aaa;
+  font-size: 13px;
+  line-height: 2;
+}
+
+/* 일정 추가 모달 */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 30, 30, .35);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal {
+  width: 100%;
+  max-width: 430px;
+  background: white;
+  border-radius: 18px;
+  padding: 27px;
+  box-shadow: 0 10px 40px rgba(0,0,0,.1);
+}
+
+.modal h2 {
+  font-size: 19px;
+  margin: 0 0 25px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 650;
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fafaf8;
+  outline: none;
+  font-size: 13px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #a9b9a4;
+}
+
+.date-time {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 10px;
+}
+
+.alarm-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #666;
+}
+
+.alarm-option input {
+  accent-color: #91a58b;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 25px;
+}
+
+.modal-buttons button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  font-size: 13px;
+}
+
+.cancel-button {
+  background: #f2f2ef;
+  color: #777;
+}
+
+.save-button {
+  background: #a9b9a4;
+  color: white;
+  font-weight: 650;
+}
+
+@media (max-width: 800px) {
+  .container {
+    padding: 25px 16px;
+  }
+
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+
+  .countdown {
+    min-width: 90px;
+  }
+
+  .countdown-main {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 420px) {
+  .schedule-card {
+    gap: 9px;
+    padding: 12px;
+  }
+
+  .countdown {
+    min-width: 75px;
+  }
+
+  .schedule-name {
+    font-size: 12px;
+  }
+
+  .card-actions {
+    gap: 5px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="logo">MY <span>D-DAY</span></div>
+    <div class="today" id="todayText"></div>
+  </header>
+
+  <main class="main-layout">
+
+    <!-- 달력 -->
+    <section class="panel">
+      <div class="section-title">Calendar</div>
+
+      <div class="calendar-header">
+        <div class="calendar-month" id="calendarTitle"></div>
+        <div class="calendar-nav">
+          <button type="button" id="prevMonth">‹</button>
+          <button type="button" id="nextMonth">›</button>
+        </div>
+      </div>
+
+      <div class="calendar-modes">
+        <button type="button" data-mode="month" class="active">월</button>
+        <button type="button" data-mode="week">주</button>
+        <button type="button" data-mode="day">일</button>
+      </div>
+
+      <div class="weekdays">
+        <div>일</div><div>월</div><div>화</div>
+        <div>수</div><div>목</div><div>금</div><div>토</div>
+      </div>
+
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </section>
+
+    <!-- 일정 목록 -->
+    <section class="panel">
+
+      <div class="schedule-header">
+        <h2>My Schedule</h2>
+        <button type="button" class="add-button" id="openModal">
+          + 일정 추가하기
+        </button>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="active">
+          진행 중인 일정
+        </button>
+        <button type="button" class="tab" data-tab="completed">
+          완료한 일정
+        </button>
+      </div>
+
+      <div class="schedule-list" id="scheduleList"></div>
+
+    </section>
+
+  </main>
+</div>
+
+<!-- 일정 추가 모달 -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+
+    <h2>새로운 일정 추가</h2>
+
+    <div class="form-group">
+      <label for="scheduleName">일정 이름</label>
+      <input type="text" id="scheduleName"
+        placeholder="예: 졸업 전시회">
+    </div>
+
+    <div class="form-group">
+      <label>날짜 및 시간</label>
+      <div class="date-time">
+        <input type="date" id="scheduleDate">
+        <input type="time" id="scheduleTime" value="09:00">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="scheduleColor">카테고리 색상</label>
+      <select id="scheduleColor">
+        <option value="#E8B7B7">Rose</option>
+        <option value="#EAC7A8">Peach</option>
+        <option value="#E9D7A6">Butter</option>
+        <option value="#C8D8B8">Sage</option>
+        <option value="#AFC9B8">Mint</option>
+        <option value="#B9D3D0">Aqua</option>
+        <option value="#B7C9DF">Sky</option>
+        <option value="#B8BCE0">Lavender</option>
+        <option value="#D0BCE0">Lilac</option>
+        <option value="#DDBED1">Pink</option>
+        <option value="#D5C7B5">Beige</option>
+        <option value="#B8B2A8">Taupe</option>
+        <option value="#BFC8C8">Gray</option>
+        <option value="#D2D8B2">Olive</option>
+        <option value="#C8B7A8">Brown</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="alarm-option">
+        <input type="checkbox" id="scheduleAlarm">
+        일정 시간에 알림 받기
+      </label>
+    </div>
+
+    <div class="modal-buttons">
+      <button type="button" class="cancel-button" id="closeModal">
+        취소
+      </button>
+      <button type="button" class="save-button" id="saveSchedule">
+        일정 추가하기
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* =========================
+   기본 데이터 및 상태
+========================= */
+
+const STORAGE_KEY = "my_dday_planner_v2";
+
+let schedules = [];
+let currentTab = "active";
+let calendarMode = "month";
+let calendarDate = new Date();
+let selectedDate = null;
+let alarmedIds = new Set();
+
+const $ = (id) => document.getElementById(id);
+
+/* 저장 및 불러오기 */
+
+function loadData() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      schedules = JSON.parse(saved);
+      if (!Array.isArray(schedules)) schedules = [];
+    }
+  } catch (error) {
+    schedules = [];
+  }
+}
+
+function saveData() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(schedules));
+  } catch (error) {
+    console.warn("데이터 저장을 사용할 수 없습니다.", error);
+  }
+}
+
+/* 날짜 유틸리티 */
+
+function dateString(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function getScheduleDate(schedule) {
+  return new Date(schedule.date + "T" + schedule.time + ":00");
+}
+
+function formatDate(dateStringValue) {
+  const [y, m, d] = dateStringValue.split("-");
+  return `${y}년 ${Number(m)}월 ${Number(d)}일`;
+}
+
+function pad(number) {
+  return String(number).padStart(2, "0");
+}
+
+/* =========================
+   오늘 날짜 표시
+========================= */
+
+function renderToday() {
+  const now = new Date();
+
+  $("todayText").textContent =
+    `${now.getFullYear()}.${pad(now.getMonth()+1)}.${pad(now.getDate())}`;
+}
+
+/* =========================
+   모달 열기 / 닫기
+========================= */
+
+function openModal() {
+  $("modalOverlay").classList.add("open");
+
+  $("scheduleName").value = "";
+  $("scheduleDate").value = selectedDate || dateString(new Date());
+  $("scheduleTime").value = "09:00";
+  $("scheduleColor").selectedIndex = 0;
+  $("scheduleAlarm").checked = false;
+}
+
+function closeModal() {
+  $("modalOverlay").classList.remove("open");
+}
+
+/* =========================
+   일정 추가
+========================= */
+
+function addSchedule() {
+  const name = $("scheduleName").value.trim();
+  const date = $("scheduleDate").value;
+  const time = $("scheduleTime").value;
+  const color = $("scheduleColor").value;
+  const alarm = $("scheduleAlarm").checked;
+
+  if (!name) {
+    alert("일정 이름을 입력해 주세요.");
+    $("scheduleName").focus();
+    return;
+  }
+
+  if (!date || !time) {
+    alert("날짜와 시간을 입력해 주세요.");
+    return;
+  }
+
+  const newSchedule = {
+    id: Date.now().toString() + Math.random().toString(36).slice(2, 7),
+    name: name,
+    date: date,
+    time: time,
+    color: color,
+    alarm: alarm,
+    completed: false
+  };
+
+  schedules.push(newSchedule);
+
+  saveData();
+
+  // 추가한 일정 날짜를 달력에서 선택
+  selectedDate = date;
+  calendarDate = new Date(date + "T12:00:00");
+
+  currentTab = "active";
+
+  closeModal();
+  renderAll();
+}
+
+/* =========================
+   일정 완료 / 삭제
+========================= */
+
+function toggleComplete(id) {
+  const schedule = schedules.find(item => item.id === id);
+
+  if (!schedule) return;
+
+  schedule.completed = !schedule.completed;
+
+  saveData();
+  renderAll();
+}
+
+function deleteSchedule(id) {
+  const confirmed = confirm("이 일정을 삭제할까요?");
+
+  if (!confirmed) return;
+
+  schedules = schedules.filter(item => item.id !== id);
+
+  saveData();
+  renderAll();
+}
+
+/* =========================
+   카운트다운
+========================= */
+
+function getCountdown(schedule) {
+  const now = new Date();
+  const target = getScheduleDate(schedule);
+
+  const diff = target.getTime() - now.getTime();
+
+  if (diff < 0) {
+    return {
+      past: true,
+      text: "종료된 일정",
+      sub: "지난 일정"
+    };
+  }
+
+  const totalSeconds = Math.floor(diff / 1000);
+
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  if (days > 0) {
+    return {
+      past: false,
+      text: `D-${days}`,
+      sub: `${days}일 ${hours}시간 ${minutes}분 ${seconds}초 남음`
+    };
+  }
+
+  return {
+    past: false,
+    text: `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`,
+    sub: "시간 남음"
+  };
+}
+
+/* =========================
+   일정 목록 렌더링
+========================= */
+
+function renderSchedules() {
+  const list = $("scheduleList");
+
+  let filtered = schedules.filter(schedule => {
+    return currentTab === "completed"
+      ? schedule.completed
+      : !schedule.completed;
+  });
+
+  filtered.sort((a, b) => {
+    return getScheduleDate(a) - getScheduleDate(b);
+  });
+
+  if (filtered.length === 0) {
+    list.innerHTML = `
+      <div class="empty">
+        아직 일정이 없어요.<br>
+        새로운 일정을 추가해 보세요.
+      </div>
+    `;
+    return;
+  }
+
+  list.innerHTML = "";
+
+  filtered.forEach(schedule => {
+    const countdown = getCountdown(schedule);
+
+    const card = document.createElement("div");
+    card.className = "schedule-card";
+
+    if (countdown.past) card.classList.add("past");
+    if (schedule.completed) card.classList.add("completed");
+
+    const colorMark = document.createElement("div");
+    colorMark.className = "color-mark";
+    colorMark.style.backgroundColor = schedule.color;
+
+    const info = document.createElement("div");
+    info.className = "schedule-info";
+
+    const name = document.createElement("div");
+    name.className = "schedule-name";
+    name.textContent = schedule.name;
+
+    const date = document.createElement("div");
+    date.className = "schedule-date";
+    date.textContent =
+      `${formatDate(schedule.date)} · ${schedule.time}`;
+
+    info.appendChild(name);
+    info.appendChild(date);
+
+    const countdownBox = document.createElement("div");
+    countdownBox.className = "countdown";
+
+    const main = document.createElement("div");
+    main.className = "countdown-main";
+    main.textContent = schedule.completed ? "완료" : countdown.text;
+
+    const sub = document.createElement("div");
+    sub.className = "countdown-sub";
+    sub.textContent = schedule.completed ? "완료한 일정" : countdown.sub;
+
+    countdownBox.appendChild(main);
+    countdownBox.appendChild(sub);
+
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = schedule.completed;
+    checkbox.title = "일정 완료";
+    checkbox.addEventListener("change", () => {
+      toggleComplete(schedule.id);
+    });
+
+    actions.appendChild(checkbox);
+
+    if (schedule.completed) {
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.className = "delete-button";
+      deleteButton.textContent = "×";
+      deleteButton.title = "삭제";
+
+      deleteButton.addEventListener("click", () => {
+        deleteSchedule(schedule.id);
+      });
+
+      actions.appendChild(deleteButton);
+    }
+
+    card.appendChild(colorMark);
+    card.appendChild(info);
+    card.appendChild(countdownBox);
+    card.appendChild(actions);
+
+    list.appendChild(card);
+  });
+}
+
+/* =========================
+   달력 렌더링
+========================= */
+
+function renderCalendar() {
+  const grid = $("calendarGrid");
+  grid.innerHTML = "";
+
+  const year = calendarDate.getFullYear();
+  const month = calendarDate.getMonth();
+
+  $("calendarTitle").textContent =
+    `${year}년 ${month + 1}월`;
+
+  let startDate;
+  let daysToShow;
+
+  if (calendarMode === "month") {
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    startDate = new Date(year, month, 1 - firstDay);
+    daysToShow = 42;
+
+  } else if (calendarMode === "week") {
+    const current = new Date(calendarDate);
+    const day = current.getDay();
+
+    startDate = new Date(
+      current.getFullYear(),
+      current.getMonth(),
+      current.getDate() - day
+    );
+
+    daysToShow = 7;
+
+  } else {
+    startDate = new Date(calendarDate);
+    daysToShow = 7;
+  }
+
+  if (calendarMode === "day") {
+    const selected = dateString(startDate);
+
+    const day = document.createElement("button");
+    day.type = "button";
+    day.className = "calendar-day selected";
+    day.textContent = startDate.getDate();
+    day.disabled = true;
+
+    grid.appendChild(day);
+
+    $("calendarTitle").textContent =
+      `${startDate.getFullYear()}년 ${startDate.getMonth()+1}월 ${startDate.getDate()}일`;
+
+    return;
+  }
+
+  for (let i = 0; i < daysToShow; i++) {
+    const current = new Date(startDate);
+    current.setDate(startDate.getDate() + i);
+
+    const currentString = dateString(current);
+    const todayString = dateString(new Date());
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "calendar-day";
+    button.textContent = current.getDate();
+
+    if (
+      calendarMode === "month" &&
+      current.getMonth() !== month
+    ) {
+      button.classList.add("muted");
+    }
+
+    if (currentString === todayString) {
+      button.classList.add("today");
+    }
+
+    if (currentString === selectedDate) {
+      button.classList.add("selected");
+    }
+
+    const hasEvent = schedules.some(schedule => {
+      return schedule.date === currentString;
+    });
+
+    if (hasEvent) {
+      button.classList.add("has-event");
+    }
+
+    button.addEventListener("click", () => {
+      selectedDate = currentString;
+      calendarDate = new Date(currentString + "T12:00:00");
+      renderCalendar();
+    });
+
+    grid.appendChild(button);
+  }
+}
+
+/* =========================
+   전체 화면 갱신
+========================= */
+
+function renderAll() {
+  renderCalendar();
+  renderSchedules();
+}
+
+/* =========================
+   탭 전환
+========================= */
+
+function changeTab(tab) {
+  currentTab = tab;
+
+  document.querySelectorAll(".tab").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.tab === tab
+    );
+  });
+
+  renderSchedules();
+}
+
+/* =========================
+   달력 이동
+========================= */
+
+function moveCalendar(direction) {
+  if (calendarMode === "month") {
+    calendarDate.setMonth(
+      calendarDate.getMonth() + direction
+    );
+
+  } else if (calendarMode === "week") {
+    calendarDate.setDate(
+      calendarDate.getDate() + direction * 7
+    );
+
+  } else {
+    calendarDate.setDate(
+      calendarDate.getDate() + direction
+    );
+  }
+
+  renderCalendar();
+}
+
+/* =========================
+   알림 확인
+========================= */
+
+function checkAlarms() {
+  const now = new Date();
+
+  schedules.forEach(schedule => {
+    if (!schedule.alarm || schedule.completed) return;
+
+    const target = getScheduleDate(schedule);
+
+    const difference = target.getTime() - now.getTime();
+
+    if (
+      difference <= 0 &&
+      difference > -60000 &&
+      !alarmedIds.has(schedule.id)
+    ) {
+      alarmedIds.add(schedule.id);
+
+      alert(`일정 알림: ${schedule.name}`);
+    }
+  });
+}
+
+/* =========================
+   이벤트 연결
+========================= */
+
+// 일정 추가 모달
+$("openModal").addEventListener("click", openModal);
+$("closeModal").addEventListener("click", closeModal);
+
+// 핵심: form submit 대신 버튼 click으로 직접 실행
+$("saveSchedule").addEventListener("click", function(event) {
+  event.preventDefault();
+  addSchedule();
+});
+
+// 엔터 키로도 일정 추가
+$("scheduleName").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    addSchedule();
+  }
+});
+
+// 모달 바깥 클릭
+$("modalOverlay").addEventListener("click", function(event) {
+  if (event.target === $("modalOverlay")) {
+    closeModal();
+  }
+});
+
+// 탭
+document.querySelectorAll(".tab").forEach(button => {
+  button.addEventListener("click", () => {
+    changeTab(button.dataset.tab);
+  });
+});
+
+// 달력 이동
+$("prevMonth").addEventListener("click", () => {
+  moveCalendar(-1);
+});
+
+$("nextMonth").addEventListener("click", () => {
+  moveCalendar(1);
+});
+
+// 달력 보기 모드
+document.querySelectorAll(".calendar-modes button").forEach(button => {
+  button.addEventListener("click", () => {
+    calendarMode = button.dataset.mode;
+
+    document.querySelectorAll(".calendar-modes button").forEach(item => {
+      item.classList.toggle("active", item === button);
+    });
+
+    renderCalendar();
+  });
+});
+
+/* =========================
+   초기 실행
+========================= */
+
+loadData();
+
+selectedDate = dateString(new Date());
+
+renderToday();
+renderAll();
+
+// 1초마다 카운트다운 갱신
+setInterval(() => {
+  renderToday();
+  renderSchedules();
+  checkAlarms();
+}, 1000);
+
+</script>
+
+</body>
+</html>
