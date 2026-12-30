@@ -462,7 +462,7 @@
 
         <div class="project-grid">
 
-          <!-- 프로젝트 1 -->
+          <!-- 프로젝트 1: D-day 타이머 -->
           <a href="gpa.html" class="project-card">
 
             <div class="project-top">
@@ -482,9 +482,13 @@
 
           </a>
 
-          <!-- 프로젝트 2 -->
-          <a href="#" target="_blank" rel="noopener noreferrer"
-             class="project-card">
+          <!-- 프로젝트 2: 팀플 공강 찾기 -->
+          <a
+            href="https://script.google.com/macros/s/AKfycbwpwDbzRqK7H9jj1l--zTb9CjVg-wZHkNuqGGrOLhiP2Kkg02zp5OrdcSd-37zRjShp/exec"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-card"
+          >
 
             <div class="project-top">
               <span>TEAM PROJECT</span>
@@ -544,6 +548,7 @@
   <script>
     // 현재 연도를 자동으로 표시
     const year = new Date().getFullYear();
+
     document.querySelector("footer span").textContent =
       `© ${year} mkim.`;
 
@@ -558,6 +563,7 @@
 
         if (section) {
           event.preventDefault();
+
           section.scrollIntoView({
             behavior: "smooth"
           });
